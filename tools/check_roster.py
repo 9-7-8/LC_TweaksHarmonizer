@@ -45,5 +45,38 @@ for line in roster["lines"]:
         if "cache" in w:
             field = w["cache"].rsplit(".", 1)[1]
             if not re.search(r"static ButtonControl " + re.escape(field) + ";", code[mod]): bad(f"{line['id']}: {mod} has no field {w['cache']}")
+
+# ---- play nice with our other harmonizers (her words, 2026-12-02) ----
+# Kill Enemies Harmonizer: its mods are its own. Firing & Team Wipe Patcher: the settings it lists are its own, and so are
+# its single-purpose mods; GeneralImprovements, ScienceBird Tweaks, MoreShipUpgrades and Company R&D do many things,
+# so only their listed settings are reserved.
+SHARED = {"ShaosilGaming.GeneralImprovements", "ScienceBird.ScienceBirdTweaks", "com.malco.lethalcompany.moreshipupgrades", "nine78.companyrnd"}
+reserved_mods, reserved_settings = set(), set()
+ws = os.path.join(root, "..")
+keh = os.path.join(ws, "kill-harmonizer", "src", "KillEnemiesHarmonizer", "roster.json")
+ftwp = os.path.join(ws, "severance-package", "src", "FiringTeamWipePatcher", "roster.json")
+if os.path.exists(keh):
+    for m in json.load(open(keh, encoding="utf-8"))["mods"].values(): reserved_mods.add(m["plugin"])
+if os.path.exists(ftwp):
+    f = json.load(open(ftwp, encoding="utf-8"))
+    plugin_of = {n: m["plugin"] for n, m in f["mods"].items()}
+    for m in f["mods"].values():
+        if m["plugin"] not in SHARED: reserved_mods.add(m["plugin"])
+    def walk(o):
+        if isinstance(o, dict):
+            if "mod" in o and "settings" in o:
+                for st in o["settings"]:
+                    if "at" in st: reserved_settings.add((plugin_of.get(o["mod"], o["mod"]), st["at"]))
+            for v in o.values(): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    walk(f)
+print(f"other harmonizers: {len(reserved_mods)} mods and {len(reserved_settings)} settings are theirs")
+for line in roster["lines"]:
+    for w in line["ways"]:
+        plugin = roster["mods"][w["mod"]]["plugin"]
+        if plugin in reserved_mods: bad(f"{line['id']}: {plugin} belongs to another harmonizer")
+        for k in ("setting", "enable", "value"):
+            if k in w and (plugin, w[k]) in reserved_settings: bad(f"{line['id']}: {plugin} {w[k]} is managed by the Firing & Team Wipe Patcher")
 print(f"{len(roster['lines'])} lines checked, {problems} problem(s)")
 sys.exit(1 if problems else 0)
