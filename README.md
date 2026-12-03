@@ -1,5 +1,10 @@
 # Tweaks Harmonizer
 
+> [!WARNING]
+> **Deprecated (2026-12-03).** Tweaks Harmonizer is no longer updated. It has been merged, with the other two harmonizers, into
+> **[Modpack Harmonizer](https://github.com/9-7-8/LC_ModpackHarmonizer)**, which does everything this mod did. Use that instead,
+> and don't install both: Modpack Harmonizer turns its own part off when it finds this one. This repository is archived (read-only).
+
 Makes small **tweak and fix mods** work together. Many of them can do the same thing — a flashlight hotkey, picking
 items up in order, the dropship item limit — and with two installed, it can happen twice (the flashlight turns on and
 straight off again) or one mod's setting silently does nothing.
