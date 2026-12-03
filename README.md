@@ -76,6 +76,20 @@ setting then. The terminal tells you which.
 It leaves alone everything the Firing & Team Wipe Patcher and the Kill Enemies Harmonizer manage (quota rollover penalty,
 what is kept when fired, kill rewards): those stay with them.
 
+## Mod picks (work after a restart)
+Some mods can't both run and have no setting to turn their part off. For these you pick one at the terminal (or in
+LethalConfig); the changes the others make to the game are removed when the game starts.
+
+| Pick | Choices | Default |
+|---|---|---|
+| Who changes how the shotgun works | the game's own shotgun (other mods' shotgun upgrades work), HexiBetterShotgun, BetterShotgun | the game's own |
+| Who handles joining a game late | VeryLateCompany (LobbyControl off, as LobbyControl does itself next to VeryLateCompany), LobbyControl | VeryLateCompany |
+| Nebulaetrix ScanFix (it stops the other terminal scan fixes working) | off, on | off |
+
+## Clashes it can only report
+When two installed mods break each other in a way no setting can fix (for example two mods that both put the shotgun in
+the store), it writes a red error in the BepInEx log naming them. The game carries on.
+
 ## Supported mods
 | Mod | Version | How it was checked |
 |---|---|---|

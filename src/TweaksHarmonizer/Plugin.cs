@@ -30,16 +30,27 @@ namespace TweaksHarmonizer
     [BepInDependency("impulse.CustomDeathPenalty", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("Hypick.BetterShotgun", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("TestAccount666.ShipWindows", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("VeryLateCompany", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("mattymatty.LobbyControl", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("ScanFix", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("HexiBetterShotgun", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("ThePotato-scanFixForItemsFix", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("nine78.companyrnd", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("com.malco.lethalcompany.moreshipupgrades", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("butterystancakes.lethalcompany.meleefixes", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "nine78.tweaksharmonizer", Name = "Tweaks Harmonizer", Version = "0.1.0";
         internal static ManualLogSource Log;
+        internal static Plugin Instance;
 
         void Awake()
         {
             Log = Logger;
+            Instance = this;
             Settings.Bind(Config);
             Safety.Setup(new Harmony(Guid), Config);
+            Safety.Try("reading the mod picks", () => Picks.Bind(Config, Roster.Current));
             Menu.Register();
             LethalConfigSupport.TryRegister(Config, "Makes tweak mods work together: set each shared tweak once, and only one mod does it. Does nothing on its own; choices are made at the ship terminal (\"tweaks\").", Logger,
                 "General/TerminalAccess");
@@ -66,9 +77,13 @@ namespace TweaksHarmonizer
     {
         static void Postfix()
         {
+            Picks.ApplyOnce();
+            Clashes.ReportOnce(Roster.Current);
             Lines.Find();
             Net.PutBack();
             Lines.ApplyAll(true);
+            // the lines' own settings are bound only now, so show them in LethalConfig too
+            LethalConfigSupport.TryRegister(Plugin.Instance.Config, null, Plugin.Log, Lines.All.SelectMany(l => new[] { "Lines/" + l.Spec.Id, "Lines/" + l.Spec.Id + " by" }).ToArray());
         }
     }
 

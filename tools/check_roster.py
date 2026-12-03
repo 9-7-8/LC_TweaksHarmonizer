@@ -80,5 +80,38 @@ for line in roster["lines"]:
         if plugin in reserved_mods: bad(f"{line['id']}: {plugin} belongs to another harmonizer")
         for k in ("setting", "enable", "value"):
             if k in w and (plugin, w[k]) in reserved_settings: bad(f"{line['id']}: {plugin} {w[k]} is managed by the Firing & Team Wipe Patcher")
+
+# ---- picks and clashes: every plugin ID, Harmony ID, hook holder and setting they name exists in the decompiled mods ----
+guids, harmony_ids, hook_holders = {}, set(), set()
+for base in ("src", "wsrc"):
+    for m in os.listdir(os.path.join(root, "work", base)):
+        for f in glob.glob(os.path.join(root, "work", base, m, "**", "*.cs"), recursive=True):
+            t = open(f, encoding="utf-8", errors="replace").read()
+            for g in re.findall(r'BepInPlugin\("([^"]+)"', t): guids[g] = (base, m)
+            harmony_ids.update(re.findall(r'new Harmony\("([^"]+)"\)', t))
+            harmony_ids.update(re.findall(r'CreateAndPatchAll\([^;]*?"([^"]+)"\)', t))
+            for ns, cls in re.findall(r'namespace ([\w.]+);[\s\S]*?class (\w+)', t): hook_holders.add(ns + "." + cls)
+def known(g, where):
+    if g not in guids: bad(f"{where}: no mod has the plugin ID {g}")
+for pk in roster.get("picks", []):
+    for g in pk.get("when", []) + pk.get("whenAny", []): known(g, "pick " + pk["id"])
+    ids = [o["id"] for o in pk["options"]]
+    if pk["default"] not in ids: bad(f"pick {pk['id']}: default {pk['default']} isn't an option")
+    for o in pk["options"]:
+        if "needs" in o: known(o["needs"], "pick " + pk["id"])
+        for off in o["off"]:
+            if off["owner"] not in harmony_ids: bad(f"pick {pk['id']}: no mod uses the Harmony ID {off['owner']}")
+            if "hooks" in off and off["hooks"].split(":")[0] not in hook_holders: bad(f"pick {pk['id']}: no class {off['hooks']}")
+for c in roster.get("clashes", []):
+    for g in c["of"] + c.get("any", []): known(g, "clash " + c["id"])
+    if "unlessPick" in c:
+        pid, oid = c["unlessPick"].split("=")
+        pk = next((x for x in roster.get("picks", []) if x["id"] == pid), None)
+        if pk is None or oid not in [o["id"] for o in pk["options"]]: bad(f"clash {c['id']}: no pick option {c['unlessPick']}")
+    if "setting" in c:
+        g, sec, key = c["setting"].split("|")
+        base, m = guids.get(g, (None, None))
+        if m and (m, sec, key) not in settings: bad(f"clash {c['id']}: {m} has no setting {sec}|{key}")
+print(f"{len(roster.get('picks', []))} picks and {len(roster.get('clashes', []))} clashes checked")
 print(f"{len(roster['lines'])} lines checked, {problems} problem(s)")
 sys.exit(1 if problems else 0)

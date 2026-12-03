@@ -87,7 +87,7 @@ namespace TweaksHarmonizer
         internal static void Load(ConfigFile c)
         {
             config = c;
-            Roster = Roster.Load();
+            Roster = Roster.Current;
         }
 
         /// <summary>Every mod has loaded by the main menu, so the lines are found then. A line needs two or more installed mods.</summary>
@@ -108,6 +108,14 @@ namespace TweaksHarmonizer
                     By = config.Bind("Lines", spec.Id + " by", Line.Auto, "Which mod does it: " + string.Join(", ", ways.Select(w => w.Spec.Mod + " = " + w.Name)) + ", or auto."),
                 };
                 All.Add(line);
+                // changed in LethalConfig (or the file) rather than at the terminal: do the same as the terminal does
+                EventHandler changed = (_, __) => Safety.Try("changing " + spec.Id, () =>
+                {
+                    line.Apply(true);
+                    if (spec.ForHost && Settings.IsHost) Net.SendHostLines();
+                });
+                line.Value.SettingChanged += changed;
+                line.By.SettingChanged += changed;
             }
             Plugin.Log.LogInfo($"{All.Count} things are done by more than one installed mod: " + string.Join(", ", All.Select(l => l.Spec.Id)));
         }

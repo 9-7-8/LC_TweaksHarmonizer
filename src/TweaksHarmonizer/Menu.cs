@@ -37,14 +37,37 @@ namespace TweaksHarmonizer
         void Main()
         {
             var leave = Item("Leave", () => UnityEngine.Object.Destroy(InteractiveTerminalManager.Instance.gameObject));
-            if (Safety.Off != null || Lines.All.Count == 0)
+            if (Safety.Off != null || (Lines.All.Count == 0 && Picks.All.Count == 0))
             {
                 Show(Plugin.Name, Safety.Off ?? "There's nothing to change. This mod needs two or more tweak mods that can do the same thing.", new List<CursorElement> { leave });
                 return;
             }
             var lines = Lines.All.Select(l => l.Spec.Group).Distinct().Select(g => Item(g, () => Group(g, 0))).ToList();
+            if (Picks.All.Count > 0) lines.Add(Item(PicksTitle, PicksPage));
             lines.Add(leave);
             Show(Plugin.Name, "Things more than one of your mods can do. Set each one once here, and every mod follows.", lines);
+        }
+
+        const string PicksTitle = "Mod picks (restart)";
+
+        void PicksPage()
+        {
+            var lines = Picks.All.Select(p => Item($"{p.Spec.Label}: {p.Now.Id}" + (p.Now.Id != p.AtStart ? " (after a restart)" : ""), () => PickPage(p))).ToList();
+            lines.Add(Item("Back", Main));
+            Show(PicksTitle, "Mods that can't both do this. The ones not picked have their changes removed when the game starts, so a change here works after a restart.", lines);
+        }
+
+        void PickPage(Picks.Pick pick)
+        {
+            var lines = pick.Options.Select(o => Item(o.Label + (o.Id == pick.Now.Id ? "  (picked)" : "") + (o.Id == pick.AtStart ? "  (running now)" : ""), () =>
+            {
+                if (Settings.InLobby && !Settings.IsHost) { PickPage(pick); return; }
+                pick.Entry.Value = o.Id;
+                PickPage(pick);
+            })).ToList();
+            lines.Add(Item("Back", PicksPage));
+            var guest = Settings.InLobby && !Settings.IsHost ? "\nOnly the host can change this during a game." : "";
+            Show(pick.Spec.Label, pick.Spec.Why + "\nEveryone in the lobby should pick the same." + guest, lines);
         }
 
         void Group(string group, int page)
