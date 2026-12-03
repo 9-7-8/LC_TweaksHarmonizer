@@ -3,15 +3,16 @@ Output: work/settings.tsv (mod, section, key, type, default, description). Secti
 variables are shown as {name}; read those by hand."""
 import re, os, sys, glob
 
-ROOT = os.path.join(os.path.dirname(__file__), "..", "work", "src")
+ROOTS = [os.path.join(os.path.dirname(__file__), "..", "work", d) for d in ("src", "wsrc")]
+ROOT = ROOTS[0]
 BIND = re.compile(r'\.Bind(?:<([\w\.\[\]]+)>)?\(\s*(?:new ConfigDefinition\()?\s*("(?:[^"\\]|\\.)*"|[\w\.]+)\s*,\s*("(?:[^"\\]|\\.)*"|[\w\.]+)\)?\s*,\s*([^,]+?)\s*,\s*(?:new ConfigDescription\()?\s*("(?:[^"\\]|\\.)*"|[\w\.]+)?', re.S)
 
 def consts(text):
     return dict(re.findall(r'const string (\w+) = ("(?:[^"\\]|\\.)*");', text))
 
 out = []
-for mod in sorted(os.listdir(ROOT)):
-    files = glob.glob(os.path.join(ROOT, mod, "**", "*.cs"), recursive=True)
+for base, mod in sorted((r, m) for r in ROOTS if os.path.isdir(r) for m in os.listdir(r)):
+    files = glob.glob(os.path.join(base, mod, "**", "*.cs"), recursive=True)
     allc = {}
     texts = []
     for f in files:

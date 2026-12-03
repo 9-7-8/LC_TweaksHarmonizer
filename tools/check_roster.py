@@ -7,12 +7,14 @@ here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.join(here, "..")
 roster = json.load(open(os.path.join(root, "src", "TweaksHarmonizer", "roster.json"), encoding="utf-8"))
 folder = {"GI": "GeneralImprovements", "NT": "NicheTweaks", "BF": "ButteryFixes", "SB": "ScienceBird_Tweaks", "LF": "LethalFixes",
-          "LL": "LCLocalFixes", "MF": "Matty_Fixes", "QC": "QualityCompany"}
+          "LL": "LCLocalFixes", "MF": "Matty_Fixes", "QC": "QualityCompany",
+          "LH": "s1ckboy-LethalHUD", "GIS": "TestAccount666-GoodItemScan", "CQ": "seechela-Configurable_Quota",
+          "CDP": "SillySquad-CustomDeathPenalty", "BS": "Hypick-BetterShotgun"}
 settings = set()
 for line in open(os.path.join(root, "work", "settings.tsv"), encoding="utf-8"):
     mod, sec, key = line.split("\t")[:3]
     settings.add((mod, sec, key))
-code = {m: "\n".join(open(f, encoding="utf-8", errors="replace").read() for f in glob.glob(os.path.join(root, "work", "src", m, "**", "*.cs"), recursive=True))
+code = {m: "\n".join(open(f, encoding="utf-8", errors="replace").read() for f in glob.glob(os.path.join(root, "work", "src" if os.path.isdir(os.path.join(root, "work", "src", m)) else "wsrc", m, "**", "*.cs"), recursive=True))
         for m in set(folder.values())}
 
 def has_setting(mod, at):

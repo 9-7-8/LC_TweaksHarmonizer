@@ -44,7 +44,7 @@ can do it are installed. With one or none, nothing is changed. If you want a twe
 | Most items in one dropship order | GeneralImprovements, NicheTweaks | host |
 | No cooldown at the Company desk | GeneralImprovements (always on), NicheTweaks | each player |
 | Teleporter button and glass tooltips | GeneralImprovements (always on), NicheTweaks | each player |
-| Hide empty scan node subtext | GeneralImprovements, NicheTweaks | each player |
+| Hide empty scan node subtext | GeneralImprovements, NicheTweaks, GoodItemScan | each player |
 | Warn which item lightning is about to hit | GeneralImprovements, NicheTweaks | each player |
 | No value shown for non-scrap items | GeneralImprovements (always on), NicheTweaks | each player |
 | Visor condensation in Flooded weather | ButteryFixes (always on), NicheTweaks | each player |
@@ -54,12 +54,27 @@ can do it are installed. With one or none, nothing is changed. If you want a twe
 | Sprinting on ladders | ButteryFixes, GeneralImprovements | each player |
 | Radar exit line for players in the mineshaft | ButteryFixes (always on), LCLocalFixes, ScienceBird Tweaks | each player |
 | Remove leftover radar icons of ship loot | LCLocalFixes, Matty's Fixes | each player |
+| Close the ShipWindows shutters on take-off | ScienceBird Tweaks, NicheTweaks (both need ShipWindows) | each player |
+| Centre the signal translator message | GeneralImprovements, LethalHUD | each player |
+| Show your health as a number | GeneralImprovements, LethalHUD | each player |
+| Scrap value on each inventory slot | QualityCompany, LethalHUD | each player |
+| Total value of what you're holding | QualityCompany, LethalHUD | each player |
+| Ping to the host | QualityCompany, LethalHUD | each player |
+| Exploded mines can't be scanned | GeneralImprovements (always on), GoodItemScan | each player |
+| Shotgun's loaded shell count | BetterShotgun, ScienceBird Tweaks | each player |
+| Animation to check the shotgun's shells | BetterShotgun, ScienceBird Tweaks | each player |
+| Ship items don't fall through the floor on load | GeneralImprovements, Matty's Fixes | host |
+| Re-roll bee hive prices | ButteryFixes, Configurable Quota | host |
+| Interior size grows with crew or quota | CustomDeathPenalty, Configurable Quota | host |
 
 "Always on" means that mod does it with no setting to turn it off, so it's the one that does it and the other mods'
 copies are kept off. "Host" lines are the host's choice and are sent to everyone in the lobby.
 
 Some changes work straight away; others need you to rejoin, a new lobby or a restart, because the mod only reads its
 setting then. The terminal tells you which.
+
+It leaves alone everything the Firing & Team Wipe Patcher and the Kill Enemies Harmonizer manage (quota rollover penalty,
+what is kept when fired, kill rewards): those stay with them.
 
 ## Supported mods
 | Mod | Version | How it was checked |
@@ -72,6 +87,11 @@ setting then. The terminal tells you which.
 | [LCLocalFixes](https://thunderstore.io/c/lethal-company/p/SimonTendo/LCLocalFixes/) | 0.0.5 | code only |
 | [Matty's Fixes](https://thunderstore.io/c/lethal-company/p/mattymatty/Matty_Fixes/) | 1.1.41 | code only |
 | [QualityCompany](https://thunderstore.io/c/lethal-company/p/Um_no/QualityCompany/) | 1.5.2 | code only |
+| [LethalHUD](https://thunderstore.io/c/lethal-company/p/s1ckboy/LethalHUD/) | 1.6.3 | code only |
+| [GoodItemScan](https://thunderstore.io/c/lethal-company/p/TestAccount666/GoodItemScan/) | 2.2.0 | code only |
+| [Configurable Quota](https://thunderstore.io/c/lethal-company/p/seechela/Configurable_Quota/) | 2.0.0 | code only |
+| [CustomDeathPenalty](https://thunderstore.io/c/lethal-company/p/SillySquad/CustomDeathPenalty/) | 1.9.5 | code only |
+| [BetterShotgun](https://thunderstore.io/c/lethal-company/p/Hypick/BetterShotgun/) | 1.4.7 | code only |
 
 Needs [Interactive Terminal API](https://thunderstore.io/c/lethal-company/p/WhiteSpike/Interactive_Terminal_API/).
 [LethalConfig](https://thunderstore.io/c/lethal-company/p/AinaVT/LethalConfig/) is supported but not needed.
