@@ -24,6 +24,12 @@ namespace TweaksHarmonizer
     [BepInDependency("local.SimonTendo.LCLocalFixes", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("mattymatty.MattyFixes", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("umno.QualityCompany", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("LethalHUD", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("TestAccount666.GoodItemScan", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("com.seeya.configurablequota", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("impulse.CustomDeathPenalty", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("Hypick.BetterShotgun", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("TestAccount666.ShipWindows", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "nine78.tweaksharmonizer", Name = "Tweaks Harmonizer", Version = "0.1.0";
