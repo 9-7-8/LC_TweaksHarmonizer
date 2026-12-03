@@ -1044,5 +1044,331 @@
         }
       ]
     }
+  ],
+  "picks": [
+    {
+      "id": "shotgun",
+      "group": "Mod picks (restart)",
+      "label": "Who changes how the shotgun works",
+      "whenAny": [
+        "HexiBetterShotgun",
+        "Hypick.BetterShotgun"
+      ],
+      "default": "game",
+      "why": "HexiBetterShotgun replaces the whole firing code and BetterShotgun replaces the reload, so other mods' shotgun changes (Company R&D and Lategame Upgrades upgrades, MeleeFixes) are lost.",
+      "options": [
+        {
+          "id": "game",
+          "label": "The game's own shotgun, so other mods' upgrades work",
+          "off": [
+            {
+              "owner": "HexiBetterShotgun",
+              "type": "ShotgunItem",
+              "mod": "HexiBetterShotgun"
+            },
+            {
+              "owner": "Hypick.BetterShotgun",
+              "type": "ShotgunItem",
+              "mod": "BetterShotgun"
+            }
+          ]
+        },
+        {
+          "id": "HexiBetterShotgun",
+          "label": "HexiBetterShotgun",
+          "needs": "HexiBetterShotgun",
+          "off": [
+            {
+              "owner": "Hypick.BetterShotgun",
+              "type": "ShotgunItem",
+              "mod": "BetterShotgun"
+            }
+          ]
+        },
+        {
+          "id": "BetterShotgun",
+          "label": "BetterShotgun",
+          "needs": "Hypick.BetterShotgun",
+          "off": [
+            {
+              "owner": "HexiBetterShotgun",
+              "type": "ShotgunItem",
+              "mod": "HexiBetterShotgun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-join",
+      "group": "Mod picks (restart)",
+      "label": "Who handles joining a game late",
+      "when": [
+        "VeryLateCompany",
+        "mattymatty.LobbyControl"
+      ],
+      "default": "VeryLateCompany",
+      "why": "LobbyControl refuses joins once the ship has landed, which VeryLateCompany exists to allow. LobbyControl turns itself off next to the original VeryLateCompany, but not next to this one.",
+      "options": [
+        {
+          "id": "VeryLateCompany",
+          "label": "VeryLateCompany (LobbyControl is turned off, as it does itself next to VeryLateCompany)",
+          "off": [
+            {
+              "owner": "mattymatty.LobbyControl",
+              "hooks": "LobbyControl.LobbyControl:Hooks",
+              "mod": "LobbyControl"
+            }
+          ]
+        },
+        {
+          "id": "LobbyControl",
+          "label": "LobbyControl (VeryLateCompany is turned off)",
+          "off": [
+            {
+              "owner": "VeryLateCompany",
+              "mod": "VeryLateCompany"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scan-fix",
+      "group": "Mod picks (restart)",
+      "label": "Nebulaetrix ScanFix",
+      "when": [
+        "ScanFix"
+      ],
+      "whenAny": [
+        "butterystancakes.lethalcompany.butteryfixes",
+        "uk.1a3.lethalfixes",
+        "ShaosilGaming.GeneralImprovements",
+        "ThePotato-scanFixForItemsFix"
+      ],
+      "default": "off",
+      "why": "ScanFix removes the marker the terminal's scan command uses, so the other scan fixes (ButteryFixes, LethalFixes, GeneralImprovements, scanForItemsFix) can't work.",
+      "options": [
+        {
+          "id": "off",
+          "label": "Off, so the other scan fixes work",
+          "off": [
+            {
+              "owner": "ScanFix",
+              "mod": "ScanFix"
+            }
+          ]
+        },
+        {
+          "id": "on",
+          "label": "On (the other scan fixes don't work)",
+          "off": []
+        }
+      ]
+    }
+  ],
+  "clashes": [
+    {
+      "id": "shotgun-upgrades",
+      "of": [
+        "HexiBetterShotgun"
+      ],
+      "text": "HexiBetterShotgun replaces the shotgun's firing code, so shotgun upgrades and fixes from other mods do nothing. Pick \"game\" under Mod picks to use them.",
+      "any": [
+        "nine78.companyrnd",
+        "com.malco.lethalcompany.moreshipupgrades",
+        "butterystancakes.lethalcompany.meleefixes"
+      ],
+      "unlessPick": "shotgun=game"
+    },
+    {
+      "id": "shotgun-reload",
+      "of": [
+        "Hypick.BetterShotgun"
+      ],
+      "text": "BetterShotgun replaces the shotgun reload (2 shells unless ReloadNoLimit), so other mods' shell-capacity and reload upgrades do nothing. Pick \"game\" under Mod picks to use them.",
+      "any": [
+        "nine78.companyrnd",
+        "com.malco.lethalcompany.moreshipupgrades"
+      ],
+      "unlessPick": "shotgun=game"
+    },
+    {
+      "id": "scan-fix",
+      "of": [
+        "ScanFix"
+      ],
+      "text": "Nebulaetrix ScanFix is on, so the other terminal scan fixes can't work.",
+      "any": [
+        "butterystancakes.lethalcompany.butteryfixes",
+        "uk.1a3.lethalfixes",
+        "ShaosilGaming.GeneralImprovements",
+        "ThePotato-scanFixForItemsFix"
+      ],
+      "unlessPick": "scan-fix=off"
+    },
+    {
+      "id": "spray-paint-twice",
+      "of": [
+        "taffyko.BetterSprayPaint",
+        "mine9289.BetterSprayPaint"
+      ],
+      "text": "Two copies of BetterSprayPaint (the original and a fork) both run, so every spray paint change happens twice. Keep one."
+    },
+    {
+      "id": "buyable-shotgun",
+      "of": [
+        "MegaPiggy.BuyableShotgun",
+        "Entity378.BuyableShotgunPlus",
+        "Hypick.BetterShotgun"
+      ],
+      "text": "More than one mod puts the shotgun in the store, so it can be listed more than once. Keep one (BetterShotgun's price -1 takes it off sale).",
+      "min": 2
+    },
+    {
+      "id": "buyable-shells",
+      "of": [
+        "MegaPiggy.BuyableShotgunShells",
+        "Entity378.BuyableShotgunPlus",
+        "Hypick.BetterShotgun"
+      ],
+      "text": "More than one mod puts shotgun shells in the store, so they can be listed more than once. Keep one.",
+      "min": 2
+    },
+    {
+      "id": "flashlight-slot",
+      "of": [
+        "FlipMods.ReservedFlashlightSlot",
+        "Zel.ReserveFlashPlus"
+      ],
+      "text": "Two reserved flashlight slot mods with the same code. Keep one."
+    },
+    {
+      "id": "boombox-slot",
+      "of": [
+        "Luck.ReservedBoomboxSlot",
+        "Luck.ReservedPersonalBoomboxSlot"
+      ],
+      "text": "Two reserved boombox slot mods with the same code. Keep one."
+    },
+    {
+      "id": "extra-deadline-days",
+      "of": [
+        "com.github.WhiteSpike.ExtendDeadline",
+        "ExtraDaysToDeadline"
+      ],
+      "text": "Two mods that sell extra deadline days, each with its own enemy spawn workaround. Keep one."
+    },
+    {
+      "id": "vent-spawns",
+      "of": [
+        "butterystancakes.lethalcompany.spawncyclefixes",
+        "butterystancakes.lethalcompany.ventspawnfix"
+      ],
+      "text": "SpawnCycleFixes already contains VentSpawnFix, so group spawns are asked for twice. Remove VentSpawnFix."
+    },
+    {
+      "id": "deadline-length",
+      "of": [
+        "LethalOrg.ProgressiveDeadline",
+        "com.seeya.configurablequota",
+        "ExtraDaysToDeadline"
+      ],
+      "text": "More than one mod sets the deadline length; which one wins depends on load order (ProgressiveDeadline also always sets the Company buy rate). Keep one.",
+      "min": 2
+    },
+    {
+      "id": "lethalhud-clock",
+      "of": [
+        "LethalHUD",
+        "ShaosilGaming.GeneralImprovements"
+      ],
+      "text": "LethalHUD rewrites the clock every time it changes: GeneralImprovements' 24-hour clock and always-show-clock only work if the same options are on in LethalHUD."
+    },
+    {
+      "id": "lethalhud-translator",
+      "of": [
+        "LethalHUD",
+        "com.malco.lethalcompany.moreshipupgrades"
+      ],
+      "text": "LethalHUD replaces the signal translator, so Lategame Upgrades' Fast Encryption does nothing."
+    },
+    {
+      "id": "mineshaft-beacon",
+      "of": [
+        "butterystancakes.lethalcompany.butteryfixes",
+        "com.malco.lethalcompany.moreshipupgrades"
+      ],
+      "text": "ButteryFixes replaces the cave check, so Lategame Upgrades' Stronger Beacon does nothing on Mineshaft."
+    },
+    {
+      "id": "teleporter-items",
+      "of": [
+        "kerotein.TeleporterItems"
+      ],
+      "text": "TeleporterItems replaces the inverse teleport, so GeneralImprovements' KeepItemsDuringInverse and Lategame Upgrades' changes there do nothing.",
+      "any": [
+        "ShaosilGaming.GeneralImprovements",
+        "com.malco.lethalcompany.moreshipupgrades"
+      ]
+    },
+    {
+      "id": "scanner-rewrite",
+      "of": [
+        "TestAccount666.GoodItemScan",
+        "PopleZoo.BetterItemScan"
+      ],
+      "text": "GoodItemScan replaces the scan, so BetterItemScan's scanner (and GeneralImprovements' FixPersonalScanner) do mostly nothing. Keep one."
+    },
+    {
+      "id": "free-moons",
+      "of": [
+        "SlushyRH.LethalCompany.FreeMoons",
+        "com.xmods.lethalmoonunlocks"
+      ],
+      "text": "FreeeeeeMoooooons makes every route free, so LethalMoonUnlocks never sees a paid route and never unlocks anything."
+    },
+    {
+      "id": "helmet-light",
+      "of": [
+        "MrHat.DimmingFlashlights",
+        "MrHat.NicheTweaks"
+      ],
+      "text": "DimmingFlashlights resets the helmet light brightness, so NicheTweaks' \"Normalise helmet light brightness\" doesn't work.",
+      "setting": "MrHat.NicheTweaks|QoL|Normalise helmet light brightness"
+    },
+    {
+      "id": "ghost-girl",
+      "of": [
+        "butterystancakes.lethalcompany.butteryfixes",
+        "MrHat.NicheTweaks"
+      ],
+      "text": "ButteryFixes hides the ghost girl for everyone she isn't haunting, so NicheTweaks' \"Dead players see ghost girl\" shows nothing.",
+      "setting": "MrHat.NicheTweaks|QoL|Dead players see ghost girl"
+    },
+    {
+      "id": "life-insurance",
+      "of": [
+        "impulse.CustomDeathPenalty",
+        "com.malco.lethalcompany.moreshipupgrades"
+      ],
+      "text": "CustomDeathPenalty may change the death penalty before Lategame Upgrades can, and then Life Insurance does nothing (depends on load order)."
+    },
+    {
+      "id": "sell-hold",
+      "of": [
+        "uk.1a3.lethalfixes",
+        "com.github.zehsteam.SellMyScrap"
+      ],
+      "text": "LethalFixes may reset the lever hold time, so SellMyScrap's long \"HALT!\" hold at the Company can be cut short (depends on load order)."
+    },
+    {
+      "id": "wipe-scrap-keeper",
+      "of": [
+        "com.seeya.configurablequota",
+        "com.malco.lethalcompany.moreshipupgrades"
+      ],
+      "text": "On a full crew wipe Configurable Quota replaces the scrap clean-up, so Lategame Upgrades' Scrap Keeper never runs."
+    }
   ]
 }

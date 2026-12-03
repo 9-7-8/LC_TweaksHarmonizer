@@ -9,6 +9,11 @@ namespace TweaksHarmonizer
     {
         [JsonProperty("mods")] public Dictionary<string, RosterMod> Mods { get; set; } = new Dictionary<string, RosterMod>();
         [JsonProperty("lines")] public List<RosterLine> Lines { get; set; } = new List<RosterLine>();
+        [JsonProperty("picks")] public List<RosterPick> Picks { get; set; } = new List<RosterPick>();
+        [JsonProperty("clashes")] public List<RosterClash> Clashes { get; set; } = new List<RosterClash>();
+
+        static Roster current;
+        internal static Roster Current => current ?? (current = Load());
 
         internal static Roster Load()
         {

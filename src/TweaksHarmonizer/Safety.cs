@@ -55,5 +55,11 @@ namespace TweaksHarmonizer
             try { action(); }
             catch (Exception e) { Plugin.Log.LogError($"{what} went wrong: {e}"); }
         }
+
+        internal static bool Check(string what, Func<bool> test)
+        {
+            try { return test(); }
+            catch (Exception e) { Plugin.Log.LogError($"{what} went wrong: {e}"); return false; }
+        }
     }
 }
